@@ -5,8 +5,9 @@ production student data or production credentials into it.
 
 ## Source and Coolify resource
 
-1. Push this branch to the `spencrtech/wazobia-test` repository connected to the
-   `spencer-lab-github` GitHub App. The vendor `WEPMAX` remote remains separate.
+1. Deploy the clean `main` snapshot in `spencrtech/wazobia-test`, connected to the
+   `spencer-lab-github` GitHub App. The vendor `WEPMAX` remote remains separate;
+   its older commits were not copied because GitHub detected secrets in them.
 2. In Coolify, select project **wazobia**, environment **development**, destination
    **Spencer Labs**, and create a **Git-based Docker Compose** application from that
    repository. Select `/compose.staging.yml` as its Compose file.
