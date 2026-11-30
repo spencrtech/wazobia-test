@@ -1,0 +1,33 @@
+---
+title: "Page Title"
+---
+
+<x-wazobia>
+
+  <table class="w-full">
+    <tr>
+      <td class="sm:p-6 bg-white [border:1px_solid_theme(colors.slate.200)] rounded-xl break-words">
+        <x-imagecap />
+        <x-spacer height="24px" />
+        <div class="flex flex-col flex-nowrap justify-start text-start items-center max-w-[80%] px-8 text-slate-900">
+          <div class="w-[100%] text-slate-900">
+            <h1 class="m-0 mb-6 text-2xl/8 text-slate-900 font-semibold w-[100%]">
+              <p>Hello {{data.name}},</p>
+            </h1>
+            <p>Welcome to Wazobia Academy! To complete the activation of your account, please use the One-Time Password
+              (OTP) provided below.</p>
+            <p class="text-center text-[24px] font-black">{{data.otp}}</p>
+            <p>If you did not initiate this request, kindly ignore this email.</p>
+            <p>This OTP is valid for the next 10 minutes. Please do not share this code with anyone for security
+              reasons. </p>
+            <x-divider />
+            <p>Best regards,</p>
+            <p>Wazobia Academy</p>
+          </div>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+
+</x-wazobia>

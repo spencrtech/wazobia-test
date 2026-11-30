@@ -1,0 +1,33 @@
+---
+title: "Course Payment Pending"
+---
+
+<x-wazobia>
+
+  <table class="w-full">
+    <tr>
+      <td class="sm:p-6 bg-white [border:1px_solid_theme(colors.slate.200)] rounded-xl break-words">
+        <x-imagecap />
+        <x-spacer height="10px" />
+        <div class="flex flex-col flex-nowrap justify-start text-start items-center max-w-[80%] px-8 text-slate-900">
+          <div class="w-[100%] leading-10 text-lg text-slate-900">
+            <p class="text-slate-900">We wanted to let you know that your payment for the course is currently pending.</p>
+            <p class="text-slate-900">Here are the details:</p>
+            <ul class="text-slate-900">
+              <li><strong>Course Name:</strong> {{payment.course.name}}</li>
+              <li><strong>Amount:</strong> {{payment.amount}}</li>
+              <li><strong>Transaction ID:</strong> #{{payment.id}}</li>
+              <li><strong>Status:</strong> Pending</li>
+            </ul>
+            <p class="text-slate-900">We will notify you once the payment has been successfully processed.</p>
+            <x-divider />
+            <p class="text-slate-900">Best regards,</p>
+            <p class="text-slate-900">Wazobia Academy</p>
+          </div>
+
+        </div>
+      </td>
+    </tr>
+  </table>
+
+</x-wazobia>

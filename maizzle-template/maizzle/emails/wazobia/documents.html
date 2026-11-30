@@ -1,0 +1,53 @@
+---
+title: "Documents Attached"
+---
+
+<x-wazobia>
+
+  <table class="w-full">
+    <tr>
+      <td class="sm:p-6 bg-white [border:1px_solid_theme(colors.slate.200)] rounded-xl break-words">
+        <x-imagecap />
+        <x-spacer height="24px" />
+
+        <div class="flex flex-col flex-nowrap justify-start text-start items-center max-w-full sm:max-w-[80%] px-4 sm:px-8 text-slate-900">
+          <div class="w-[100%] text-slate-900">
+
+            <p class="m-0 mb-2 font-semibold w-[100%] text-lg sm:text-xl">
+              Hello {{ data.name }},
+            </p>
+
+            <p class="mb-3 text-sm sm:text-base leading-relaxed">
+              The documents you requested are attached to this email.
+            </p>
+
+            <p class="mb-3 text-sm sm:text-base leading-relaxed">
+              Included documents:
+              <br>
+              {{ data.documents }}
+            </p>
+
+            <p class="mb-3 text-sm sm:text-base leading-relaxed">
+              Please review the attached files at your convenience.
+            </p>
+
+            <p class="mb-4 text-sm sm:text-base leading-relaxed">
+              If you were not expecting this email, you can safely ignore it.
+            </p>
+
+            <x-divider />
+
+            <p class="mt-4 text-sm sm:text-base">
+              Best regards,
+            </p>
+            <p class="text-sm sm:text-base font-medium">
+              Wazobia Academy
+            </p>
+
+          </div>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+</x-wazobia>

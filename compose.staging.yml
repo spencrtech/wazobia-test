@@ -1,0 +1,95 @@
+# Coolify Git-based Docker Compose application for isolated test data.
+# Set PAYSTACK_SECRET_KEY to a Paystack test key in Coolify before deployment.
+x-app-environment: &app-environment
+  DJANGO_SETTINGS_MODULE: wa_gateway.settings.production
+  STAGING: "1"
+  DEBUG: "0"
+  SECRET_KEY: ${SERVICE_PASSWORD_64_DJANGO}
+  PAYSTACK_SECRET_KEY: ${PAYSTACK_SECRET_KEY:?Set a Paystack test key in Coolify}
+  ALLOWED_HOSTS: localhost,127.0.0.1,${SERVICE_FQDN_WEB_7000}
+  CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-}
+  CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-}
+  DATABASE_DEFAULT_URLS: postgres://wazobia:${SERVICE_PASSWORD_64_POSTGRES}@db:5432/wazobia
+  REDIS_URL: redis://redis:6379/0
+  DISABLE_FCM: "1"
+  AWS_STORAGE_BUCKET_NAME: ${AWS_STORAGE_BUCKET_NAME:-}
+  AWS_S3_ACCESS_KEY_ID: ${AWS_S3_ACCESS_KEY_ID:-}
+  AWS_S3_SECRET_ACCESS_KEY: ${AWS_S3_SECRET_ACCESS_KEY:-}
+  AWS_S3_CUSTOM_DOMAIN: ${AWS_S3_CUSTOM_DOMAIN:-}
+  AWS_S3_ENDPOINT_URL: ${AWS_S3_ENDPOINT_URL:-}
+  SENTRY_SDK_CONN: ${SENTRY_SDK_CONN:-}
+  EMAIL_HOST: ${EMAIL_HOST:-}
+  EMAIL_PORT: ${EMAIL_PORT:-25}
+  EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+  EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+  EMAIL_USE_SSL: ${EMAIL_USE_SSL:-0}
+  EMAIL_USE_TLS: ${EMAIL_USE_TLS:-0}
+  SENDER_EMAIL: ${SENDER_EMAIL:-}
+  DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-Wazobia Academy <no-reply@example.com>}
+
+services:
+  web:
+    build: .
+    image: wazobia-academy-staging:local
+    command: ["sh", "scripts/start-staging-web.sh"]
+    environment:
+      <<: *app-environment
+      SERVICE_URL_WEB_7000: /
+    expose:
+      - "7000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7000/health/', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
+
+  worker:
+    image: wazobia-academy-staging:local
+    command: ["celery", "-A", "wa_gateway", "worker", "--loglevel=INFO", "--concurrency=2"]
+    environment: *app-environment
+    depends_on:
+      web:
+        condition: service_healthy
+
+  beat:
+    image: wazobia-academy-staging:local
+    command: ["celery", "-A", "wa_gateway", "beat", "--loglevel=INFO"]
+    environment: *app-environment
+    depends_on:
+      web:
+        condition: service_healthy
+
+  db:
+    image: postgres:17.2
+    environment:
+      POSTGRES_DB: wazobia
+      POSTGRES_USER: wazobia
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_64_POSTGRES}
+    volumes:
+      - staging_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wazobia -d wazobia"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7.2-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - staging_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  staging_pg_data:
+  staging_redis_data:

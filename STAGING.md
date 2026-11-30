@@ -1,0 +1,49 @@
+# Spencer Labs staging environment
+
+This environment is for test accounts and Paystack test transactions. Do not copy
+production student data or production credentials into it.
+
+## Source and Coolify resource
+
+1. Push this branch to the `spencrtech/wazobia-test` repository connected to the
+   `spencer-lab-github` GitHub App. The vendor `WEPMAX` remote remains separate.
+2. In Coolify, select project **wazobia**, environment **development**, destination
+   **Spencer Labs**, and create a **Git-based Docker Compose** application from that
+   repository. Select `/compose.staging.yml` as its Compose file.
+3. Configure the public domain for the `web` service on internal port `7000`.
+   Do not publish PostgreSQL or Redis ports. Coolify generates the stack's Django
+   secret, PostgreSQL password, and web domain from `SERVICE_*` variables.
+
+## Required configuration
+
+- Set `PAYSTACK_SECRET_KEY` to a **test** secret in Coolify. The staging settings
+  reject live Paystack secret keys.
+- Set `CORS_ALLOWED_ORIGINS` to the exact staging frontend origin if a browser
+  frontend will call the API. Set `CSRF_TRUSTED_ORIGINS` to the applicable HTTPS
+  origin for admin or session-based requests.
+- Set `AWS_STORAGE_BUCKET_NAME` and access credentials or an S3-compatible
+  endpoint before testing uploads. Keep media test-only; the image does not
+  contain AWS credentials. Without this configuration, upload flows are not ready.
+- Set SMTP values before testing password-reset emails. Firebase push
+  notifications are disabled in this stack (`DISABLE_FCM=1`).
+
+All sensitive values belong in Coolify's runtime environment settings, never in
+Git or the Docker build context. Do not make secret values available as build
+arguments. The stack contains a private PostgreSQL container with a persistent
+volume, a Redis container, one web process, one Celery worker, and one Celery
+beat process. The single web process applies committed migrations before serving
+requests; do not scale this staging Compose file's web service above one replica.
+
+## Verification
+
+1. Confirm all five services start and `https://<staging-domain>/health/` returns
+   `{"status":"ok"}`.
+2. Check the migration and worker logs. Confirm the payment verification schedule
+   is registered once.
+3. Test sign-in, one-time password reset, course purchase with Paystack test
+   keys, webhook handling, scheduled payment reconciliation, enrollment, email,
+   and media uploads with test accounts.
+4. Enable PostgreSQL backups and test a restore before relying on this environment.
+
+This staging stack does not deploy the frontend. Production needs its own
+infrastructure, release process, and security review.

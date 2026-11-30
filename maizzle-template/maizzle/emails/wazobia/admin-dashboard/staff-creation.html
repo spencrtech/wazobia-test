@@ -1,0 +1,50 @@
+---
+title: "Page Title"
+---
+
+<x-wazobia>
+
+  <table class="w-full">
+    <tr>
+      <td class="sm:p-6 bg-white [border:1px_solid_theme(colors.slate.200)] rounded-xl break-words">
+        <x-imagecap />
+        <x-spacer height="10px" />
+        <div class="flex flex-col flex-nowrap justify-start text-start items-center max-w-[80%] px-8 text-slate-900">
+          <div class="w-[100%] leading-10 text-lg text-slate-900">
+            <h1 class="m-0 mb-6 text-2xl/8 text-slate-900 font-semibold w-[100%]">
+              <p>Wazobia Academy {{role}} Creation!</p>
+            </h1>
+            <p class="text-slate-900">Dear {{email}},</p>
+            <p class="text-slate-900">
+              We're excited to welcome you to <strong>Wazobia Academy</strong>! To
+              complete your registration, please use the link below to create your
+              account. This link is personalized for you and will expire in
+              <strong>24 hours</strong> for security purposes.
+            </p>
+            <x-button href="{{site}}staff-creation/{{token}}/">
+              Create Your Account
+            </x-button>
+            <p class="text-slate-900">
+              If the button above doesn't work, copy and paste this URL into your
+              browser:
+            </p>
+            <p class="text-slate-900" style="word-break: break-all">{{site}}staff-creation/{{token}}/</p>
+            <p class="text-slate-900">
+              Please complete this step within the next 24 hours. If the link
+              expires, feel free to contact us at
+              <a href="mailto:support@wazobiaacademy.com">support@wazobiaacademy.com</a>
+              for assistance.
+            </p>
+            <p class="text-slate-900">We look forward to having you on board!</p>
+            <x-divider />
+            <p class="text-slate-900">Best regards,</p>
+            <p class="text-slate-900">Wazobia Academy</p>
+          </div>
+
+        </div>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+</x-wazobia>

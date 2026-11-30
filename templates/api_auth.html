@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    <title>Login Page</title>
+</head>
+<body>
+    <div class="container">
+        <h1>WAZOBIA API</h1>
+        <form method="post">
+            {% csrf_token %}
+            <!-- <div class="input-group">
+                <label for="username">Email</label>
+                
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div> -->
+            <p>{{form.email}}</p>
+            <p>{{form.password}}</p>
+            {%  if form.errors  %}
+                {% for error in form.errors.as_data.values %}
+                    {% for data in error.0 %}
+                        <small style="color: red;">{{ data }}</small> 
+                    {% endfor %}
+                {% endfor %}
+            {% endif %}
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</body>
+</html>

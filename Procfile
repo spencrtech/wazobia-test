@@ -1,0 +1,1 @@
+web: gunicorn wa_gateway.wsgi:application
