@@ -11,9 +11,13 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . ./
 
-# Static collection does not need live credentials, Firebase, or a database.
-RUN DISABLE_FCM=1 python manage.py collectstatic --noinput \
-    && useradd --create-home wazobia \
+# Static collection needs no deployment secrets or database. Coolify may expose
+# runtime variables as Docker build arguments, so isolate this build step.
+RUN env -i PATH="$PATH" HOME=/root DISABLE_FCM=1 \
+    DJANGO_SETTINGS_MODULE=wa_gateway.settings.local \
+    python manage.py collectstatic --noinput
+
+RUN useradd --create-home wazobia \
     && chown -R wazobia:wazobia /usr/local/app
 
 USER wazobia
