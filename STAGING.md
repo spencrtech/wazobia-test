@@ -50,5 +50,13 @@ requests; do not scale this staging Compose file's web service above one replica
    and media uploads with test accounts.
 4. Enable PostgreSQL backups and test a restore before relying on this environment.
 
+## Test administrator
+
+In Coolify, open this application's **Terminal** and select the `web` container.
+Run `python manage.py create_staging_admin --email <your-test-email>`. The command
+prompts twice for the password without echoing it, creates both Django and app
+admin permissions, and refuses to run outside `STAGING=1`. It will not change an
+existing account. Do not put a password in the command line or Coolify variables.
+
 This staging stack does not deploy the frontend. Production needs its own
 infrastructure, release process, and security review.
