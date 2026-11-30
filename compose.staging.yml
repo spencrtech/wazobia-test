@@ -6,7 +6,7 @@ x-app-environment: &app-environment
   DEBUG: "0"
   SECRET_KEY: ${SERVICE_PASSWORD_64_DJANGO}
   PAYSTACK_SECRET_KEY: ${PAYSTACK_SECRET_KEY:?Set a Paystack test key in Coolify}
-  ALLOWED_HOSTS: localhost,127.0.0.1,${SERVICE_FQDN_WEB_7000}
+  ALLOWED_HOSTS: localhost,127.0.0.1,web-bbrtlsyduspg9wymp4wma5wy.158.220.95.211.sslip.io
   CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-}
   CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-}
   DATABASE_DEFAULT_URLS: postgres://wazobia:${SERVICE_PASSWORD_64_POSTGRES}@db:5432/wazobia
@@ -43,7 +43,7 @@ services:
       redis:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7000/health/', timeout=3)"]
+      test: ["CMD", "python", "-c", "import urllib.request; request = urllib.request.Request('http://127.0.0.1:7000/health/', headers={'X-Forwarded-Proto': 'https'}); urllib.request.urlopen(request, timeout=3)"]
       interval: 30s
       timeout: 5s
       retries: 5
