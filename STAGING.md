@@ -11,14 +11,18 @@ production student data or production credentials into it.
 2. In Coolify, select project **wazobia**, environment **development**, destination
    **Spencer Labs**, and create a **Git-based Docker Compose** application from that
    repository. Select `/compose.staging.yml` as its Compose file.
-3. Configure the public domain for the `web` service on internal port `7000`.
+3. Configure an HTTPS public domain for the `web` service on internal port `7000`
+   and disable search indexing for that domain.
    Do not publish PostgreSQL or Redis ports. Coolify generates the stack's Django
    secret, PostgreSQL password, and web domain from `SERVICE_*` variables.
 
 ## Required configuration
 
 - Set `PAYSTACK_SECRET_KEY` to a **test** secret in Coolify. The staging settings
-  reject live Paystack secret keys.
+  reject live Paystack secret keys. An invalid `sk_test_` placeholder can boot
+  the API for infrastructure checks, but payment checkout and reconciliation
+  cannot be tested until a real test secret replaces it. Keep this secret out
+  of build-time variables.
 - Set `CORS_ALLOWED_ORIGINS` to the exact staging frontend origin if a browser
   frontend will call the API. Set `CSRF_TRUSTED_ORIGINS` to the applicable HTTPS
   origin for admin or session-based requests.
